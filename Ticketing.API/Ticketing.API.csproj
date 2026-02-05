@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Keep only these packages -->
+		<PackageReference Include="MediatR" Version="14.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.2" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+
+		<!-- UPDATE Swashbuckle to the latest .NET 10 compatible version -->
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+
+		<!-- REMOVE THIS: <PackageReference Include="Microsoft.OpenApi" Version="1.6.0" /> -->
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Ticketing.Application\Ticketing.Application.csproj" />
+		<ProjectReference Include="..\Ticketing.Contracts\Ticketing.Contracts.csproj" />
+		<ProjectReference Include="..\Ticketing.Infrastructure\Ticketing.Infrastructure.csproj" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="passwordhash/passwordhash.csproj" Id="38638f24-13b9-40c7-8e15-dbe737a0a9b3" />
+  <Project Path="Ticketing.API/Ticketing.API.csproj" />
+  <Project Path="Ticketing.Application/Ticketing.Application.csproj" />
+  <Project Path="Ticketing.Contracts/Ticketing.Contracts.csproj" />
+  <Project Path="Ticketing.Domain/Ticketing.Domain.csproj" />
+  <Project Path="Ticketing.Infrastructure/Ticketing.Infrastructure.csproj" />
+</Solution>
