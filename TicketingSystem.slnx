@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="appsettings.Production.json" />
+  </Folder>
   <Project Path="passwordhash/passwordhash.csproj" Id="38638f24-13b9-40c7-8e15-dbe737a0a9b3" />
   <Project Path="Ticketing.API/Ticketing.API.csproj" />
   <Project Path="Ticketing.Application/Ticketing.Application.csproj" />

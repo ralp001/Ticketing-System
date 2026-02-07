@@ -18,7 +18,7 @@ public static class InfrastructureDependencyInjection
         IConfiguration configuration)
     {
         services.AddDbContext<TicketingDbContext>(options =>
-           options.UseSqlServer(
+           options.UseNpgsql(
                configuration.GetConnectionString("TicketingDb")));
         // DbContext & repositories will go here later
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
