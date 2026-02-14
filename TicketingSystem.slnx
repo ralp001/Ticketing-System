@@ -7,5 +7,6 @@
   <Project Path="Ticketing.Application/Ticketing.Application.csproj" />
   <Project Path="Ticketing.Contracts/Ticketing.Contracts.csproj" />
   <Project Path="Ticketing.Domain/Ticketing.Domain.csproj" />
+  <Project Path="Ticketing.Events/Ticketing.Events.csproj" Id="f6762c55-592a-41ec-b1c3-a7e741174a23" />
   <Project Path="Ticketing.Infrastructure/Ticketing.Infrastructure.csproj" />
 </Solution>

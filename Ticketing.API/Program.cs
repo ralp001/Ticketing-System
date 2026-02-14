@@ -11,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+DotNetEnv.Env.Load();
+builder.Configuration.AddEnvironmentVariables();
 
 // MediatR
 builder.Services.AddMediatR(cfg =>
