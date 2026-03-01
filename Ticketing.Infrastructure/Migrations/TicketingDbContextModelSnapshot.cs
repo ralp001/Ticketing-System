@@ -37,10 +37,6 @@ namespace Ticketing.Infrastructure.Migrations
                     b.Property<Guid>("CreatedByUserId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uuid");
 
@@ -50,7 +46,11 @@ namespace Ticketing.Infrastructure.Migrations
                     b.Property<Guid>("SubCategoryId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Subject")
+                    b.Property<string>("TicketDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("TicketSubject")
                         .IsRequired()
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
@@ -74,13 +74,13 @@ namespace Ticketing.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Name")
+                    b.Property<string>("CategoryName")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
 
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uuid");
@@ -95,22 +95,22 @@ namespace Ticketing.Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
+                            CategoryName = "Security Incident",
                             IsActive = true,
-                            Name = "Security Incident",
                             ProductId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
                         },
                         new
                         {
                             Id = new Guid("11111111-2222-3333-4444-555555555555"),
+                            CategoryName = "Data Leakage",
                             IsActive = true,
-                            Name = "Data Leakage",
                             ProductId = new Guid("a171001f-883b-30f3-0000-000000000000")
                         },
                         new
                         {
                             Id = new Guid("b69559a3-3c50-4095-9c5d-3dd7eae3d885"),
+                            CategoryName = "Cyber bridge",
                             IsActive = true,
-                            Name = "Cyber bridge",
                             ProductId = new Guid("3740c2e2-f256-4095-9c5d-3dd7eae3d885")
                         });
                 });
@@ -127,7 +127,7 @@ namespace Ticketing.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("SubCategoryName")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("character varying(150)");
@@ -144,21 +144,21 @@ namespace Ticketing.Infrastructure.Migrations
                             Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
                             CategoryId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                             IsActive = true,
-                            Name = "Unauthorized Access"
+                            SubCategoryName = "Unauthorized Access"
                         },
                         new
                         {
                             Id = new Guid("11111111-2222-3333-4444-666666666666"),
                             CategoryId = new Guid("11111111-2222-3333-4444-555555555555"),
                             IsActive = true,
-                            Name = "Confidentiality Breach"
+                            SubCategoryName = "Confidentiality Breach"
                         },
                         new
                         {
                             Id = new Guid("a19ca6e8-39f3-610e-6e31-49d29304b22b"),
                             CategoryId = new Guid("b69559a3-3c50-4095-9c5d-3dd7eae3d885"),
                             IsActive = true,
-                            Name = "password theft"
+                            SubCategoryName = "password theft"
                         });
                 });
 
@@ -174,7 +174,7 @@ namespace Ticketing.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("ProductName")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
@@ -189,21 +189,21 @@ namespace Ticketing.Infrastructure.Migrations
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Cyber Role Defense"
+                            ProductName = "Cyber Role Defense"
                         },
                         new
                         {
                             Id = new Guid("a171001f-883b-30f3-0000-000000000000"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "Cyber Intelligence"
+                            ProductName = "Cyber Intelligence"
                         },
                         new
                         {
                             Id = new Guid("3740c2e2-f256-4095-9c5d-3dd7eae3d885"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             IsActive = true,
-                            Name = "CyberRole Protection"
+                            ProductName = "CyberRole Protection"
                         });
                 });
 
@@ -213,17 +213,17 @@ namespace Ticketing.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("ContentType")
+                    b.Property<string>("AttachmentContentType")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<string>("FileName")
+                    b.Property<string>("AttachmentFileName")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
 
-                    b.Property<string>("StoragePath")
+                    b.Property<string>("AttachmentStoragePath")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -247,15 +247,15 @@ namespace Ticketing.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<Guid>("SenderUserId")
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("TicketId")
                         .HasColumnType("uuid");
+
+                    b.Property<string>("TicketMessageContent")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -271,27 +271,19 @@ namespace Ticketing.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("character varying(200)");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("text");
 
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
-                    b.HasKey("Id");
+                    b.Property<string>("UserEmail")
+                        .IsRequired()
+                        .HasColumnType("text");
 
-                    b.HasIndex("Email")
-                        .IsUnique();
+                    b.HasKey("Id");
 
                     b.ToTable("Users", (string)null);
 
@@ -300,19 +292,17 @@ namespace Ticketing.Infrastructure.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "support@ticketing.com",
                             IsActive = true,
-                            PasswordHash = "$2a$11$vdFQxa2pmwarUK8BucGgbula3rMlhjeBowTI08sfrd5ZVOr9UvaH2",
-                            Role = "Support"
+                            Role = "Support",
+                            UserEmail = "support@ticketing.com"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
                             CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Email = "customer@ticketing.com",
                             IsActive = true,
-                            PasswordHash = "$2a$11$htaVtMMKhVoFsTfJMpEkEurEJIWQCycscJiCX1L5PD073JpvPMo76",
-                            Role = "Customer"
+                            Role = "Customer",
+                            UserEmail = "customer@ticketing.com"
                         });
                 });
 

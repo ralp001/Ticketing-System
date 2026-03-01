@@ -22,7 +22,7 @@ public sealed class CreateProductCommandHandler
         var product = new Product
         {
             Id = Guid.NewGuid(),
-            Name = request.Name,
+            ProductName = request.Name,
             IsActive = true,
             CreatedAt = DateTime.UtcNow
         };

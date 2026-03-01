@@ -15,8 +15,8 @@ public sealed class Ticket
     public Guid SubCategoryId { get; set; }
     public TicketSubCategory SubCategory { get; set; } = default!; // Added
 
-    public string Subject { get; set; } = default!;
-    public string Description { get; set; } = default!;
+    public string TicketSubject { get; set; } = default!;
+    public string TicketDescription { get; set; } = default!;
     public TicketStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
 }

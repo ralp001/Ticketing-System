@@ -6,9 +6,9 @@ public sealed class TicketAttachment
 
     public Guid TicketId { get; set; }
 
-    public string FileName { get; set; } = default!;
-    public string ContentType { get; set; } = default!;
-    public string StoragePath { get; set; } = default!;
+    public string AttachmentFileName { get; set; } = default!;
+    public string AttachmentContentType { get; set; } = default!;
+    public string AttachmentStoragePath { get; set; } = default!;
 
     public DateTime UploadedAt { get; set; }
 }

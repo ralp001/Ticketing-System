@@ -40,23 +40,23 @@ public sealed class GetTicketDetailsQueryHandler
         return new TicketDetailDto
         {
             Id = ticket.Id,
-            Subject = ticket.Subject,
-            Description = ticket.Description,
+            TicketSubject = ticket.TicketSubject,
+            TicketDescription = ticket.TicketDescription,
             Status = ticket.Status.ToString(),
             CreatedAt = ticket.CreatedAt,
 
-            Messages = messages.Select(m => new TicketMessageDto
+            TicketMessagesContent = messages.Select(m => new TicketMessageDto
             {
-                Message = m.Message,
+                TicketMessageContent = m.TicketMessageContent,
                 SenderUserId = m.SenderUserId,
                 CreatedAt = m.CreatedAt
             }).ToList(),
 
             Attachments = attachments.Select(a => new TicketAttachmentDto
             {
-                FileName = a.FileName,
-                ContentType = a.ContentType,
-                StoragePath = a.StoragePath,
+                AttachmentFileName = a.AttachmentFileName,
+                AttachmentContentType = a.AttachmentContentType,
+                AttachmentStoragePath = a.AttachmentStoragePath,
                 UploadedAt = a.UploadedAt
             }).ToList()
         };

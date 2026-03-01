@@ -25,7 +25,7 @@ public sealed class GetProductsQueryHandler
     .Select(p => new ProductDto
     {
         Id = p.Id,
-        Name = p.Name
+        Name = p.ProductName
     })
     .ToList();
 

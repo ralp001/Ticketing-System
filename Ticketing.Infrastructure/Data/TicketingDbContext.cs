@@ -56,8 +56,8 @@ public sealed class TicketingDbContext : DbContext
             new User
             {
                 Id = supportUserId,
-                Email = "support@ticketing.com",
-                PasswordHash = "$2a$11$vdFQxa2pmwarUK8BucGgbula3rMlhjeBowTI08sfrd5ZVOr9UvaH2",
+                UserEmail = "support@ticketing.com",
+                //PasswordHash = "$2a$11$vdFQxa2pmwarUK8BucGgbula3rMlhjeBowTI08sfrd5ZVOr9UvaH2",
                 Role = UserRole.Support,
                 IsActive = true,
                 CreatedAt = fixedDate
@@ -65,8 +65,8 @@ public sealed class TicketingDbContext : DbContext
             new User
             {
                 Id = customerUserId,
-                Email = "customer@ticketing.com",
-                PasswordHash = "$2a$11$htaVtMMKhVoFsTfJMpEkEurEJIWQCycscJiCX1L5PD073JpvPMo76",
+                UserEmail = "customer@ticketing.com",
+                //PasswordHash = "$2a$11$htaVtMMKhVoFsTfJMpEkEurEJIWQCycscJiCX1L5PD073JpvPMo76",
                 Role = UserRole.Customer,
                 IsActive = true,
                 CreatedAt = fixedDate
@@ -75,23 +75,23 @@ public sealed class TicketingDbContext : DbContext
 
         // 5. SEED PRODUCTS
         modelBuilder.Entity<Product>().HasData(
-            new Product { Id = productId, Name = "Cyber Role Defense", IsActive = true, CreatedAt = fixedDate },
-            new Product { Id = productId2, Name = "Cyber Intelligence", IsActive = true, CreatedAt = fixedDate },
-            new Product { Id = productId3, Name = "CyberRole Protection", IsActive = true, CreatedAt = fixedDate }
+            new Product { Id = productId, ProductName = "Cyber Role Defense", IsActive = true, CreatedAt = fixedDate },
+            new Product { Id = productId2, ProductName = "Cyber Intelligence", IsActive = true, CreatedAt = fixedDate },
+            new Product { Id = productId3, ProductName = "CyberRole Protection", IsActive = true, CreatedAt = fixedDate }
         );
 
         // 6. SEED CATEGORIES
         modelBuilder.Entity<TicketCategory>().HasData(
-            new TicketCategory { Id = categoryId, ProductId = productId, Name = "Security Incident", IsActive = true },
-            new TicketCategory { Id = categoryId2, ProductId = productId2, Name = "Data Leakage", IsActive = true },
-            new TicketCategory { Id = categoryId3, ProductId = productId3, Name = "Cyber bridge", IsActive = true }
+            new TicketCategory { Id = categoryId, ProductId = productId, CategoryName = "Security Incident", IsActive = true },
+            new TicketCategory { Id = categoryId2, ProductId = productId2, CategoryName = "Data Leakage", IsActive = true },
+            new TicketCategory { Id = categoryId3, ProductId = productId3, CategoryName = "Cyber bridge", IsActive = true }
         );
 
         // 7. SEED SUB-CATEGORIES
         modelBuilder.Entity<TicketSubCategory>().HasData(
-            new TicketSubCategory { Id = subCategoryId, CategoryId = categoryId, Name = "Unauthorized Access", IsActive = true },
-            new TicketSubCategory { Id = subCategoryId2, CategoryId = categoryId2, Name = "Confidentiality Breach", IsActive = true },
-            new TicketSubCategory { Id = subCategoryId3, CategoryId = categoryId3, Name = "password theft", IsActive = true }
+            new TicketSubCategory { Id = subCategoryId, CategoryId = categoryId, SubCategoryName = "Unauthorized Access", IsActive = true },
+            new TicketSubCategory { Id = subCategoryId2, CategoryId = categoryId2, SubCategoryName = "Confidentiality Breach", IsActive = true },
+            new TicketSubCategory { Id = subCategoryId3, CategoryId = categoryId3, SubCategoryName = "password theft", IsActive = true }
         );
     }
 }

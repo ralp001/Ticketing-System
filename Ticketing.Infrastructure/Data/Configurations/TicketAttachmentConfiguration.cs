@@ -13,15 +13,15 @@ public sealed class TicketAttachmentConfiguration
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.FileName)
+        builder.Property(x => x.AttachmentFileName)
             .IsRequired()
             .HasMaxLength(255);
 
-        builder.Property(x => x.ContentType)
+        builder.Property(x => x.AttachmentContentType)
             .IsRequired()
             .HasMaxLength(100);
 
-        builder.Property(x => x.StoragePath)
+        builder.Property(x => x.AttachmentStoragePath)
             .IsRequired();
 
         builder.Property(x => x.UploadedAt)

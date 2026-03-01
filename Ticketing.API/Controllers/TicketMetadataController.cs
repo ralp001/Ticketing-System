@@ -5,22 +5,22 @@ using Ticketing.Application.Queries.Categories.GetCategoriesByProduct;
 using Ticketing.Application.Queries.Products.GetActiveProducts;
 using Ticketing.Application.Queries.SubCategories.GetSubCategoriesByCategory;
 
-[Authorize]
+//[Authorize]
+[AllowAnonymous]
 [ApiController]
-[Route("api/v1")]
-public sealed class TicketMetadataController(IMediator _mediator) : ControllerBase
+[Route("ticketing/api/v1/metadata")]
+[Tags("2. Customer Support Portal (Customer Role)")]
+public sealed class TicketMetadataController(IMediator mediator) : ControllerBase
 {
-    [HttpGet("products/active")]
+    [HttpGet("active-products")]
     public async Task<IActionResult> Products()
-        => Ok(await _mediator.Send(new GetActiveProductsQuery()));
+        => Ok(await mediator.Send(new GetActiveProductsQuery()));
 
-    // Changed from "categories/{productId}" to "categories"
-    [HttpGet("categories")]
+    [HttpGet("categories-by-product")]
     public async Task<IActionResult> Categories([FromQuery] Guid productId)
-        => Ok(await _mediator.Send(new GetCategoriesByProductQuery(productId)));
+        => Ok(await mediator.Send(new GetCategoriesByProductQuery(productId)));
 
-    // Changed from "subcategories/{categoryId}" to "subcategories"
-    [HttpGet("subcategories")]
+    [HttpGet("subcategories-by-category")]
     public async Task<IActionResult> SubCategories([FromQuery] Guid categoryId)
-        => Ok(await _mediator.Send(new GetSubCategoriesByCategoryQuery(categoryId)));
+        => Ok(await mediator.Send(new GetSubCategoriesByCategoryQuery(categoryId)));
 }

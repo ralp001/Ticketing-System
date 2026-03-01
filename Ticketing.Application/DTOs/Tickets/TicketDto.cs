@@ -7,8 +7,8 @@ public sealed class TicketDto
     public Guid CategoryId { get; set; }
     public Guid SubCategoryId { get; set; }
 
-    public string Subject { get; set; } = default!;
-    public string Description { get; set; } = default!;
+    public string TicketSubject { get; set; } = default!;
+    public string TicketDescription { get; set; } = default!;
 
     public TicketStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }

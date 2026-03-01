@@ -36,8 +36,8 @@ public sealed class TicketRepository : ITicketRepository
                 ProductId = t.ProductId,
                 CategoryId = t.CategoryId,
                 SubCategoryId = t.SubCategoryId,
-                Subject = t.Subject,
-                Description = t.Description,
+                TicketSubject = t.TicketSubject,
+                TicketDescription = t.TicketDescription,
                 Status = t.Status,
                 CreatedAt = t.CreatedAt
             })
@@ -67,8 +67,8 @@ public sealed class TicketRepository : ITicketRepository
                 ProductId = t.ProductId,
                 CategoryId = t.CategoryId,
                 SubCategoryId = t.SubCategoryId,
-                Subject = t.Subject,
-                Description = t.Description,
+                TicketSubject = t.TicketSubject,
+                TicketDescription = t.TicketDescription,
                 Status = t.Status,
                 CreatedAt = t.CreatedAt
             })

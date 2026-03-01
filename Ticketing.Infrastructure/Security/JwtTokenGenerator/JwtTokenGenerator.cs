@@ -19,13 +19,15 @@ public sealed class JwtTokenGenerator : IJwtTokenGenerator
 
     public string Generate(User user)
     {
-        // Using JwtRegisteredClaimNames ensures standard compatibility
         var claims = new List<Claim>
         {
             new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new Claim(JwtRegisteredClaimNames.Email, user.Email),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()), // Unique ID for the token
-            new Claim(ClaimTypes.Role, user.Role.ToString()), // Standard Role claim
+            
+            // FIX: Changed from user.Email to user.UserEmail
+            new Claim(JwtRegisteredClaimNames.Email, user.UserEmail),
+
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+            new Claim(ClaimTypes.Role, user.Role.ToString()),
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString())
         };
 

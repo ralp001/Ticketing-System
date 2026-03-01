@@ -12,11 +12,11 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Subject)
+        builder.Property(x => x.TicketSubject)
             .IsRequired()
             .HasMaxLength(300);
 
-        builder.Property(x => x.Description)
+        builder.Property(x => x.TicketDescription)
             .IsRequired();
 
         builder.Property(x => x.Status)
@@ -44,7 +44,7 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         // User Relationship
         builder.HasOne(x => x.User).WithMany(u => u.Tickets).HasForeignKey(x => x.CreatedByUserId);
 
-        builder.Property(x => x.Subject).IsRequired().HasMaxLength(300);
-        builder.Property(x => x.Description).IsRequired();
+        builder.Property(x => x.TicketSubject).IsRequired().HasMaxLength(300);
+        builder.Property(x => x.TicketDescription).IsRequired();
     }
 }

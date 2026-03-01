@@ -15,7 +15,7 @@ public sealed class UserRepository : IUserRepository
     }
 
     public async Task<User?> GetByEmailAsync(string email, CancellationToken ct)
-        => await _context.Users.FirstOrDefaultAsync(x => x.Email == email, ct);
+        => await _context.Users.FirstOrDefaultAsync(x => x.UserEmail == email, ct);
 
     public async Task AddAsync(User user, CancellationToken ct)
     {

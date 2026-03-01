@@ -26,7 +26,7 @@ public sealed class GetSubCategoriesByCategoryQueryHandler
     .Select(sc => new SubCategoryDto
     {
         Id = sc.Id,
-        Name = sc.Name
+        SubCategoryName = sc.SubCategoryName
     })
     .ToList();
 

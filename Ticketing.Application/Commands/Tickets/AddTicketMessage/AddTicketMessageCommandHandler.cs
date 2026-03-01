@@ -24,7 +24,7 @@ public sealed class AddTicketMessageCommandHandler
             Id = Guid.NewGuid(),
             TicketId = request.TicketId,
             SenderUserId = request.SenderUserId,
-            Message = request.Message,
+            TicketMessageContent = request.Message,
             CreatedAt = DateTime.UtcNow
         };
 

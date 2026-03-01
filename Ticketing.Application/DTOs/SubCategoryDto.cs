@@ -3,5 +3,5 @@
 public sealed class SubCategoryDto
 {
     public Guid Id { get; set; }
-    public string Name { get; set; } = default!;
+    public string SubCategoryName { get; set; } = default!;
 }

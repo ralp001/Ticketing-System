@@ -2,8 +2,8 @@
 
 public sealed class TicketAttachmentDto
 {
-    public string FileName { get; init; } = default!;
-    public string ContentType { get; init; } = default!;
-    public string StoragePath { get; init; } = default!;
+    public string AttachmentFileName { get; init; } = default!;
+    public string AttachmentContentType { get; init; } = default!;
+    public string AttachmentStoragePath { get; init; } = default!;
     public DateTime UploadedAt { get; init; }
 }

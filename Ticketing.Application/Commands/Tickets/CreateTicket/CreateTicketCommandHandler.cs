@@ -30,8 +30,8 @@ public sealed class CreateTicketCommandHandler
             ProductId = request.ProductId,
             CategoryId = request.CategoryId,
             SubCategoryId = request.SubCategoryId,
-            Subject = request.Subject,
-            Description = request.Description,
+            TicketSubject = request.Subject,
+            TicketDescription = request.Description,
             Status = TicketStatus.Open,
             CreatedAt = DateTime.UtcNow
         };
@@ -44,9 +44,9 @@ public sealed class CreateTicketCommandHandler
         {
             TicketId = ticket.Id,
             UserId = ticket.CreatedByUserId,
-            Subject = ticket.Subject,
-            Category = ticket.CategoryId.ToString(), // Or however you resolve the name
-            Priority = "Medium", // Set based on your logic
+            TicketSubject = ticket.TicketSubject,
+            CategoryName = ticket.CategoryId.ToString(), // Or however you resolve the name
+            //Priority = "Medium", // Set based on your logic
             Status = ticket.Status.ToString(),
             CreatedAt = ticket.CreatedAt
         }, cancellationToken);

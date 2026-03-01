@@ -12,7 +12,7 @@ public sealed class ProductConfiguration : IEntityTypeConfiguration<Product>
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Name)
+        builder.Property(x => x.ProductName)
             .IsRequired()
             .HasMaxLength(200);
 

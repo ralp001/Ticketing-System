@@ -3,7 +3,7 @@
 public sealed class TicketCategory
 {
     public Guid Id { get; set; }
-    public string Name { get; set; } = default!;
+    public string CategoryName { get; set; } = default!;
     public bool IsActive { get; set; }
 
     // Foreign Key

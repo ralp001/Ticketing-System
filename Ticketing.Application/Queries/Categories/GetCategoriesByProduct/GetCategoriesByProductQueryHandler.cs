@@ -25,7 +25,7 @@ public sealed class GetCategoriesByProductQueryHandler
         return categories
     .Select(c => new CategoryDto(
         c.Id,
-        c.Name
+        c.CategoryName
     ))
     .ToList();
 

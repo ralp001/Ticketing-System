@@ -23,9 +23,9 @@ public sealed class AddTicketAttachmentCommandHandler
         {
             Id = Guid.NewGuid(),
             TicketId = request.TicketId,
-            FileName = request.FileName,
-            ContentType = request.ContentType,
-            StoragePath = request.StoragePath,
+            AttachmentFileName = request.FileName,
+            AttachmentContentType = request.ContentType,
+            AttachmentStoragePath = request.StoragePath,
             UploadedAt = DateTime.UtcNow
         };
 

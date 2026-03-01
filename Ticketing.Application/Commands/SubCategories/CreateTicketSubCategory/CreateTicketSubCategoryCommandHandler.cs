@@ -24,7 +24,7 @@ public sealed class CreateTicketSubCategoryCommandHandler
         {
             Id = Guid.NewGuid(),
             CategoryId = request.CategoryId,
-            Name = request.Name,
+            SubCategoryName = request.Name,
             IsActive = true
         };
 

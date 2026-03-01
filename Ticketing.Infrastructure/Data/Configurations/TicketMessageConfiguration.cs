@@ -13,7 +13,7 @@ public sealed class TicketMessageConfiguration
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Message)
+        builder.Property(x => x.TicketMessageContent)
             .IsRequired();
 
         builder.Property(x => x.CreatedAt)

@@ -13,7 +13,7 @@ public sealed class TicketCategoryConfiguration
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Name)
+        builder.Property(x => x.CategoryName)
             .IsRequired()
             .HasMaxLength(150);
 
@@ -28,7 +28,7 @@ public sealed class TicketCategoryConfiguration
             .HasForeignKey(x => x.ProductId)
             .OnDelete(DeleteBehavior.Cascade); // Prevents orphan categories
 
-        builder.Property(x => x.Name).IsRequired().HasMaxLength(150);
+        builder.Property(x => x.CategoryName).IsRequired().HasMaxLength(150);
         builder.Property(x => x.IsActive).IsRequired();
     }
 }

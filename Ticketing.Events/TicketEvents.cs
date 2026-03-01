@@ -2,19 +2,42 @@
 
 namespace Ticketing.Events;
 
-// 1. Initial Creation
+// --- SCHEMA DISCOVERY (The Enrollment Event) ---
+public class SchemaDiscoveryEvent : INotification
+{
+    public string api_name { get; set; } = "ticketing-api"; // Unique for this service
+    public List<TableSchema> tables { get; set; } = new();
+    public string hash { get; set; } = string.Empty;
+    public string timestamp { get; set; } = DateTime.UtcNow.ToString("o");
+}
+
+public class TableSchema
+{
+    public string table_name { get; set; } = default!;
+    public List<DataTypeInfo> data_types { get; set; } = new();
+}
+
+
+public class DataTypeInfo
+{
+    public string field_name { get; set; } = string.Empty;
+    public string field_type { get; set; } = string.Empty;
+}
+
+// --- BUSINESS EVENTS (Updated for Naming Consistency) ---
+
+// 1. Ticket Creation
 public record TicketCreatedEvent : INotification
 {
     public Guid TicketId { get; init; }
     public Guid UserId { get; init; }
-    public string Subject { get; init; } = default!;
-    public string Category { get; init; } = default!;
-    public string Priority { get; init; } = default!;
+    public string TicketSubject { get; init; } = default!; // Updated Name
+    public string CategoryName { get; init; } = default!;   // Updated Name
     public string Status { get; init; } = "Open";
     public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
 }
 
-// 2. Status Updates (Crucial for Logs API)
+// 2. Status Updates
 public record TicketStatusChangedEvent : INotification
 {
     public Guid TicketId { get; init; }
@@ -30,7 +53,7 @@ public record TicketMessageAddedEvent : INotification
     public Guid MessageId { get; init; }
     public Guid TicketId { get; init; }
     public Guid SenderId { get; init; }
-    public string MessagePreview { get; init; } = default!;
+    public string TicketMessageContent { get; init; } = default!; // Updated Name
     public DateTime SentAt { get; init; } = DateTime.UtcNow;
 }
 

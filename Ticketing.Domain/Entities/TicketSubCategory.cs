@@ -1,7 +1,7 @@
 ﻿public class TicketSubCategory
 {
     public Guid Id { get; set; }
-    public string Name { get; set; } = string.Empty;
+    public string SubCategoryName { get; set; } = string.Empty;
     public bool IsActive { get; set; } = true;
 
     // The link to Category

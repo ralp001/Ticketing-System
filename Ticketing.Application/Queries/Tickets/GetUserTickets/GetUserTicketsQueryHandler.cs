@@ -25,7 +25,7 @@ public sealed class GetUserTicketsQueryHandler
         return tickets.Select(t => new TicketSummaryDto
         {
             Id = t.Id,
-            Subject = t.Subject,
+            TicketSubject = t.TicketSubject,
             Status = t.Status.ToString(),
             CreatedAt = t.CreatedAt
         }).ToList();
